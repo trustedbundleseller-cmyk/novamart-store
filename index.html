@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVAMART | Shop Everything</title>
+<meta name="description" content="Discover fashion, electronics, home essentials and more at NOVAMART.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --dark:#111827;
+  --blue:#2563eb;
+  --orange:#f97316;
+  --light:#f8fafc;
+  --text:#334155;
+}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:0;font-family:inherit}
+.topbar{
+  background:#111827;color:white;text-align:center;
+  padding:10px;font-size:13px;
+}
+header{
+  background:white;padding:18px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px #0000000c;
+}
+.logo{font-size:27px;font-weight:900;color:var(--blue)}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:25px;font-size:14px;font-weight:600}
+nav a:hover{color:var(--blue)}
+.header-actions{display:flex;gap:12px;align-items:center}
+.cart-btn{
+  background:#eff6ff;color:var(--blue);
+  padding:11px 16px;border-radius:8px;font-weight:bold;
+}
+.menu-btn{display:none;background:none;font-size:25px}
+.hero{
+  margin:25px 6%;padding:65px 7%;
+  min-height:390px;border-radius:20px;
+  background:linear-gradient(110deg,#101827,#1d4ed8);
+  color:white;display:flex;align-items:center;
+  justify-content:space-between;gap:30px;overflow:hidden;
+}
+.hero-content{max-width:550px}
+.hero-tag{
+  display:inline-block;background:#ffffff20;
+  padding:9px 15px;border-radius:30px;
+  font-size:12px;margin-bottom:20px;
+}
+.hero h1{font-size:48px;line-height:1.12;margin-bottom:18px}
+.hero p{color:#dbeafe;line-height:1.7;margin-bottom:25px}
+.primary-btn{
+  display:inline-block;background:var(--orange);
+  color:white;padding:14px 24px;border-radius:8px;
+  font-weight:bold;
+}
+.hero-art{
+  width:280px;height:250px;border-radius:50%;
+  background:linear-gradient(135deg,#60a5fa,#f97316);
+  display:flex;align-items:center;justify-content:center;
+  font-size:110px;flex-shrink:0;
+  box-shadow:0 20px 60px #0005;
+}
+.section{padding:35px 6%}
+.section-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:25px;gap:15px;
+}
+.section-heading h2{font-size:27px}
+.section-heading p{color:#64748b;font-size:13px;margin-top:6px}
+.categories{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  gap:16px;
+}
+.category{
+  background:white;border-radius:14px;padding:22px 10px;
+  text-align:center;box-shadow:0 3px 15px #00000008;
+  transition:.2s;
+}
+.category:hover{transform:translateY(-5px)}
+.category-icon{font-size:35px;margin-bottom:12px}
+.category h3{font-size:14px}
+  .products{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.product{
+  background:white;border-radius:14px;overflow:hidden;
+  box-shadow:0 4px 18px #00000009;
+  transition:.25s;
+}
+.product:hover{transform:translateY(-5px)}
+.product-image{
+  height:190px;background:#f1f5f9;
+  display:flex;align-items:center;justify-content:center;
+  font-size:75px;position:relative;
+}
+.product-badge{
+  position:absolute;top:12px;left:12px;
+  background:#fee2e2;color:#dc2626;
+  padding:6px 10px;border-radius:20px;
+  font-size:11px;font-weight:bold;
+}
+.product-info{padding:17px}
+.product-info small{color:#64748b}
+.product-info h3{font-size:16px;margin:9px 0}
+.rating{color:#f59e0b;font-size:13px}
+.price{font-size:19px;font-weight:800;margin:12px 0}
+.old-price{
+  font-size:13px;color:#94a3b8;
+  text-decoration:line-through;margin-left:7px;
+}
+.add-btn{
+  width:100%;background:var(--blue);color:white;
+  padding:12px;border-radius:7px;font-weight:bold;
+}
+.add-btn:hover{background:#1d4ed8}
+.features{
+  margin:30px 6%;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.feature{
+  background:white;padding:22px;border-radius:12px;
+  display:flex;align-items:center;gap:13px;
+}
+.feature-icon{font-size:28px}
+.feature h3{font-size:14px;margin-bottom:5px}
+.feature p{font-size:12px;color:#64748b}
+.promo{
+  margin:35px 6%;padding:38px;
+  border-radius:16px;background:#fff7ed;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.promo h2{font-size:28px;margin-bottom:10px}
+.promo p{color:#64748b;line-height:1.6}
+.promo a{
+  background:var(--orange);color:white;
+  padding:13px 22px;border-radius:8px;
+  font-weight:bold;white-space:nowrap;
+}
+.newsletter{
+  background:#172554;color:white;
+  text-align:center;padding:50px 20px;
+}
+.newsletter h2{font-size:28px;margin-bottom:12px}
+.newsletter p{color:#bfdbfe;margin-bottom:20px}
+.newsletter input{
+  padding:14px;width:min(320px,65%);
+  border:0;border-radius:7px;outline:none;
+}
+.newsletter button{
+  padding:14px 18px;background:var(--orange);
+  color:white;border-radius:7px;font-weight:bold;
+}
+footer{
+  background:#111827;color:#cbd5e1;
+  padding:45px 6% 20px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:30px;margin-bottom:35px;
+}
+footer h3{color:white;margin-bottom:16px}
+footer p{font-size:13px;line-height:1.8}
+footer a{
+  display:block;font-size:13px;margin:11px 0;
+}
+footer a:hover{color:white}
+.copyright{
+  border-top:1px solid #334155;
+  padding-top:20px;text-align:center;
+  font-size:12px;color:#94a3b8;
+}
+.cart-count{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--orange);color:white;
+  width:20px;height:20px;border-radius:50%;
+  font-size:11px;margin-left:5px;
+}
+.cart-message{
+  position:fixed;bottom:20px;right:20px;
+  background:#166534;color:white;padding:14px 20px;
+  border-radius:9px;display:none;z-index:200;
+}
+@media(max-width:850px){
+  nav{gap:12px}
+  .hero h1{font-size:38px}
+  .categories{grid-template-columns:repeat(3,1fr)}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{padding:15px 5%}
+  .menu-btn{display:block}
+  nav{
+    display:none;position:absolute;top:65px;left:0;
+    width:100%;background:white;padding:20px;
+    flex-direction:column;box-shadow:0 8px 15px #0002;
+  }
+  nav.show{display:flex}
+  .logo{font-size:23px}
+  .hero{
+    margin:15px 4%;padding:35px 25px;
+    text-align:center;flex-direction:column;
+  }
+  .hero h1{font-size:34px}
+  .hero-art{width:160px;height:150px;font-size:70px}
+  .section{padding:25px 4%}
+  .section-heading h2{font-size:22px}
+  .categories{gap:10px}
+  .category{padding:17px 5px}
+  .category-icon{font-size:28px}
+  .category h3{font-size:12px}
+  .products{gap:12px}
+  .product-image{height:140px;font-size:55px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:14px}
+  .price{font-size:16px}
+  .features{margin:20px 4%;gap:10px}
+  .feature{padding:13px 9px}
+  .feature-icon{font-size:22px}
+  .feature h3{font-size:12px}
+  .feature p{font-size:10px}
+  .promo{margin:20px 4%;padding:25px;flex-direction:column;text-align:center}
+  .promo h2{font-size:23px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .header-actions{gap:5px}
+  .cart-btn{padding:9px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">🎉 Welcome to NOVAMART — Special offers on selected products!</div>
+
+<header>
+  <a href="#" class="logo">NOVA<span>MART.</span></a>
+  <nav id="navigation">
+    <a href="#">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#offers">Offers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="cart-btn" onclick="showCart()">🛒 Cart <span id="cartCount" class="cart-count">0</span></button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">✨ YOUR EVERYDAY SHOPPING DESTINATION</span>
+    <h1>Shop Smart.<br>Live Better.</h1>
+    <p>Discover amazing products, great prices and everyday essentials — all in one place. Your shopping journey starts here.</p>
+    <a href="#products" class="primary-btn">Explore Products →</a>
+  </div>
+  <div class="hero-art">🛍️</div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <div>
+      <h2>Shop by Category</h2>
+      <p>Find what you need, all in one place.</p>
+    </div>
+  </div>
+  <div class="categories">
+    <div class="category"><div class="category-icon">👕</div><h3>Fashion</h3></div>
+    <div class="category"><div class="category-icon">📱</div><h3>Electronics</h3></div>
+    <div class="category"><div class="category-icon">🏠</div><h3>Home & Living</h3></div>
+    <div class="category"><div class="category-icon">💄</div><h3>Beauty</h3></div>
+    <div class="category"><div class="category-icon">⌚</div><h3>Accessories</h3></div>
+    <div class="category"><div class="category-icon">🎁</div><h3>Gifts</h3></div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-heading">
+    <div>
+      <h2>Featured Products</h2>
+      <p>Explore our popular picks.</p>
+    </div>
+  </div>
+  <div class="products">
+    <div class="product">
+      <div class="product-image">🎧<span class="product-badge">BESTSELLER</span></div>
+      <div class="product-info">
+        <small>Electronics</small>
+        <h3>Wireless Headphones</h3>
+        <div class="rating">★★★★★</div>
+        <div class="price">₹1,499 <span class="old-price">₹2,499</span></div>
+        <button class="add-btn" onclick="addToCart('Wireless Headphones',1499)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-image">⌚<span class="product-badge">SALE</span></div>
+      <div class="product-info">
+        <small>Accessories</small>
+        <h3>Smart Watch</h3>
+        <div class="rating">★★★★★</div>
+        <div class="price">₹1,999 <span class="old-price">₹2,999</span></div>
+        <button class="add-btn" onclick="addToCart('Smart Watch',1999)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-image">🎒</div>
+      <div class="product-info">
+        <small>Fashion</small>
+        <h3>Casual Backpack</h3>
+        <div class="rating">★★★★☆</div>
+        <div class="price">₹899 <span class="old-price">₹1,299</span></div>
+        <button class="add-btn" onclick="addToCart('Casual Backpack',899)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-image">💡</div>
+      <div class="product-info">
+        <small>Home & Living</small>
+        <h3>Modern LED Lamp</h3>
+        <div class="rating">★★★★★</div>
+        <div class="price">₹699 <span class="old-price">₹999</span></div>
+        <button class="add-btn" onclick="addToCart('Modern LED Lamp',699)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="features">
+  <div class="feature">
+    <div class="feature-icon">🚚</div>
+    <div><h3>Free Shipping</h3><p>On selected orders</p></div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">🔒</div>
+    <div><h3>Secure Shopping</h3><p>Safe shopping experience</p></div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">💬</div>
+    <div><h3>Customer Support</h3><p>We're here to help</p></div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">↩️</div>
+    <div><h3>Easy Returns</h3><p>Simple return process</p></div>
+  </div>
+</section>
+
+<section class="promo" id="offers">
+  <div>
+    <h2>Big Deals. Better Shopping.</h2>
+    <p>Discover exciting offers and great finds at NOVAMART.<br>Explore our featured collection today!</p>
+  </div>
+  <a href="#products">Shop Now →</a>
+</section>
+
+<section class="newsletter">
+  <h2>Stay in the Loop!</h2>
+  <p>Get updates about new arrivals and special offers.</p>
+  <form onsubmit="subscribe(event)">
+    <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h3>NOVA<span style="color:#f97316">MART.</span></h3>
+      <p>Your everyday shopping destination. Discover fashion, electronics, home essentials and more in one convenient place.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#offers">Offers</a>
+    </div>
+    <div>
+      <h3>Customer Care</h3>
+      <a href="#contact">Contact Us</a>
+      <a href="#contact">Shipping Policy</a>
+      <a href="#contact">Return Policy</a>
+      <a href="#contact">FAQs</a>
+    </div>
+    <div>
+      <h3>Get in Touch</h3>
+      <p>Email: hello@example.com</p>
+      <p>Support: +91 00000 00000</p>
+      <p>India</p>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 NOVAMART. All Rights Reserved. Demo Website by NEXORA WEB STUDIO.
+  </div>
+</footer>
+
+<div class="cart-message" id="cartMessage">Added to cart successfully!</div>
+
+<script>
+let cart = [];
+
+function toggleMenu(){
+  document.getElementById("navigation").classList.toggle("show");
+}
+
+function addToCart(name,price){
+  cart.push({name:name,price:price});
+  document.getElementById("cartCount").textContent=cart.length;
+
+  const message=document.getElementById("cartMessage");
+  message.textContent=name+" added to cart!";
+  message.style.display="block";
+
+  setTimeout(function(){
+    message.style.display="none";
+  },2000);
+}
+
+function showCart(){
+  if(cart.length===0){
+    alert("Your shopping cart is empty!");
+    return;
+  }
+
+  let total=0;
+  let details="YOUR NOVAMART CART\n\n";
+
+  cart.forEach(function(item,index){
+    details+=(index+1)+". "+item.name+" - ₹"+item.price+"\n";
+    total+=item.price;
+  });
+
+  details+="\nTotal: ₹"+total;
+  details+="\n\nThis is a demo cart. No real order or payment has been placed.";
+
+  alert(details);
+}
+
+function subscribe(event){
+  event.preventDefault();
+  const email=document.getElementById("newsletterEmail").value;
+  alert("Thank you for your interest! Newsletter signup is a demo feature.");
+  document.getElementById("newsletterEmail").value="";
+}
+</script>
+
+</body>
+</html>
